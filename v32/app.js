@@ -28,9 +28,9 @@ const PAIRS = [
   { k: 'Degree · 2023-26', a: 'Coventry BSc (Hons)', b: 'First-Class Honours',
     t: 'Awarded the Bachelor of Science with Honours, First Class, in Ethical Hacking and Cyber Security.', acts: [['Download CV', '../assets/cv.pdf']] },
   { k: 'Training · 2026', a: 'Claude Academy', b: 'MCP, Claude Code, AI fluency',
-    t: 'Seven completion badges: Claude 101, Introduction to MCP, Claude Code in Action, Claude Code 101, AI Capabilities and Limitations, Introduction to Claude Cowork and AI Fluency.', acts: [] },
+    t: 'Eight completion badges: Claude 101, Introduction to MCP, Claude Code in Action, Claude Code 101, AI Capabilities and Limitations, Introduction to Claude Cowork, AI Fluency and Building Effective Human-Agent Teams (beta).', acts: [] },
   { k: 'Work · current', a: 'FDM · Deutsche Bank', b: 'Escalation discipline',
-    t: 'First-line Outlook and Teams support in a banking environment, working tickets in ServiceNow and escalating what needs a deeper fix.', acts: [] },
+    t: 'Second-line Outlook and Teams support in a banking environment, working tickets in ServiceNow and escalating what needs a deeper fix.', acts: [] },
   { k: 'College · 2020-22', a: 'BTEC Level 3 IT', b: 'Double Distinction Merit',
     t: 'Birmingham Metropolitan College. Programming, project management and mobile apps, with a module on cyber security and incident management.', acts: [] },
 ];

@@ -91,12 +91,12 @@ const N = [
     desc: 'Ethical Hacking and Cyber Security, graduating with First-Class Honours.',
     facts: ['Bachelor of Science with Honours, First Class', 'Dissertation modules: 87% (preparation) and 76% (delivery)'] },
   { id: 'btec', g: 'edu', label: 'BTEC Level 3 IT', kind: 'Birmingham Metropolitan College · 2020-22', desc: 'Double Distinction Merit.' },
-  { id: 'acad', g: 'edu', label: 'Claude Academy', kind: 'Anthropic · 2026', desc: 'Seven completion badges: Claude 101, Introduction to MCP, Claude Code in Action, Claude Code 101, AI Capabilities and Limitations, Introduction to Claude Cowork and AI Fluency.' },
-  { id: 'fdm', g: 'edu', label: 'FDM Group', kind: 'Consultant · current', desc: 'First-line Outlook and Teams support on a Deutsche Bank assignment, working in a ServiceNow ticket workflow and escalating what needs more technical help.' },
+  { id: 'acad', g: 'edu', label: 'Claude Academy', kind: 'Anthropic · 2026', desc: 'Eight completion badges: Claude 101, Introduction to MCP, Claude Code in Action, Claude Code 101, AI Capabilities and Limitations, Introduction to Claude Cowork, AI Fluency and Building Effective Human-Agent Teams (beta).' },
+  { id: 'fdm', g: 'edu', label: 'FDM Group', kind: 'Consultant · current', desc: 'Second-line Outlook and Teams support on a Deutsche Bank assignment, working in a ServiceNow ticket workflow and escalating what needs more technical help.' },
 
   /* support */
-  { id: 'outlook', g: 'sup', label: 'Outlook', kind: 'Support', desc: 'First-line support for colleagues in a banking environment.' },
-  { id: 'teams', g: 'sup', label: 'Teams', kind: 'Support', desc: 'First-line support for colleagues in a banking environment.' },
+  { id: 'outlook', g: 'sup', label: 'Outlook', kind: 'Support', desc: 'Second-line support for colleagues in a banking environment.' },
+  { id: 'teams', g: 'sup', label: 'Teams', kind: 'Support', desc: 'Second-line support for colleagues in a banking environment.' },
   { id: 'snow', g: 'sup', label: 'ServiceNow', kind: 'Workflow', desc: 'Investigating and escalating issues through ServiceNow.' },
   { id: 'nagios', g: 'sup', label: 'Nagios', kind: 'Monitoring', desc: 'Exposure to operational monitoring.' },
 ];
