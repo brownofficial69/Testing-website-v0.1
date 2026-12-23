@@ -75,7 +75,7 @@ git checkout archive-designs-v2-v35
 ## Content notes
 
 - Degree: First Class Honours, with no percentage shown.
-- Claude Academy: seven completion badges.
+- Claude Academy: eight completion badges.
 - Pluralsight (through FDM): Skill IQ Expert in Microsoft Intune Fundamentals and ServiceNow, plus 20 completed courses. CompTIA Tech+ courses are exam preparation only; the certification is not claimed.
 
 ## Deployment

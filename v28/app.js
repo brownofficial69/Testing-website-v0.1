@@ -36,14 +36,14 @@ const S = [
   { lane: 'prj', x: 1180, ix: 'sv',  name: ['SecureView'], sub: '2026', lp: 'a', t: 'A SOC triage dashboard that prioritises alerts and gives remediation guidance, built on typed LLM data contracts. 17/17 unit tests pass.', acts: [['Try the demo', '../demos/secureview.html'], ['GitHub', 'https://github.com/shaddiegit/secureview']] },
   { lane: 'prj', x: 1280, ix: 'aem', name: ['ADAM / EVE / Mizan'], sub: '2026', lp: 'a', t: 'An AI-agent authorization prototype: proposals, adversarial critique and independent policy mediation kept apart. 21/21 Phase-8 and 7/7 concept tests pass.', acts: [['Try the demo', '../demos/adam-eve-mizan.html'], ['GitHub', 'https://github.com/brownofficial69/adam-eve-mizan']] },
   /* ai */
-  { lane: 'ai', x: 830,  name: ['Claude Academy'], sub: '2026 · seven badges', lp: 'b', t: 'Seven completion badges: Claude 101, MCP, Claude Code in Action, Claude Code 101, AI capabilities and limitations, Claude Cowork and AI Fluency.' },
+  { lane: 'ai', x: 830,  name: ['Claude Academy'], sub: '2026 · eight badges', lp: 'b', t: 'Eight completion badges: Claude 101, MCP, Claude Code in Action, Claude Code 101, AI capabilities and limitations, Claude Cowork, AI Fluency and Building Effective Human-Agent Teams (beta).' },
   { lane: 'ai', x: 1080, ix: 'tw',  name: ['ThreatWeave'], sub: 'Claude API', lp: 'b', t: null },
   { lane: 'ai', x: 1180, ix: 'sv',  name: ['SecureView'], sub: 'typed LLM output', lp: 'b', t: null },
   { lane: 'ai', x: 1280, ix: 'aem', name: ['ADAM / EVE / Mizan'], sub: 'agent safety', lp: 'b', t: null },
   /* work */
   { lane: 'wrk', x: 110,  name: ['Hospitality &', 'operations'], sub: '2020', lp: 'a', t: 'Customer-facing service, stock handling and operational teamwork at multiple venues, then Jaguar Land Rover, alongside study.' },
   { lane: 'wrk', x: 690,  name: ['Hospitality ends'], sub: '2025', lp: 'a', t: 'Five years of part-time operational work finished as the degree came to an end.' },
-  { lane: 'wrk', x: 1000, name: ['FDM Group'], sub: 'Deutsche Bank · now', lp: 'a', t: 'Consultant, EUC / email specialist (level 1). First-line Outlook and Teams support in a banking environment, working tickets in ServiceNow and escalating what needs a deeper fix, with exposure to Nagios monitoring.' },
+  { lane: 'wrk', x: 1000, name: ['FDM Group'], sub: 'Deutsche Bank · now', lp: 'a', t: 'Consultant, EUC / email specialist. Second-line Outlook and Teams support in a banking environment, working tickets in ServiceNow and escalating what needs a deeper fix, with exposure to Nagios monitoring.' },
 ];
 const SEGS = { edu: [[110, 1130]], sec: [[300, 1080]], prj: [[760, 1280]], ai: [[830, 1280]], wrk: [[110, 690], [1000, 1130]] };
 S.forEach((s, i) => { s.i = i; s.id = 's' + i; });

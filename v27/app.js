@@ -50,14 +50,14 @@ const EL = [
   ['S3', 'AWS S3',           'cloud',17, 4, 'Object storage.'],
   ['Ia', 'AWS IAM',          'cloud',18, 4, 'Identity and access management.'],
   ['Ec', 'AWS EC2',          'cloud', 1, 5, 'Compute.'],
-  ['Ou', 'Outlook',          'sup',  2, 5, 'First-line support for colleagues in a banking environment.'],
-  ['Tm', 'Teams',            'sup',  3, 5, 'First-line support for colleagues in a banking environment.'],
+  ['Ou', 'Outlook',          'sup',  2, 5, 'Second-line support for colleagues in a banking environment.'],
+  ['Tm', 'Teams',            'sup',  3, 5, 'Second-line support for colleagues in a banking environment.'],
   ['Sn', 'ServiceNow',       'sup',  4, 5, 'Investigating and escalating issues in a ticket workflow.'],
   ['Ng', 'Nagios',           'sup',  5, 5, 'Exposure to operational monitoring.'],
   ['Bs', 'BSc First',        'cred', 7, 5, 'Awarded the Bachelor of Science with Honours, First Class.'],
   ['Bt', 'BTEC L3',          'cred', 8, 5, 'Double Distinction Merit, Birmingham Metropolitan College.'],
   ['Fd', 'FDM Group',        'cred', 9, 5, 'Consultant on a Deutsche Bank assignment.'],
-  ['Ca', 'Claude Academy',   'cred',10, 5, 'Seven completion badges: Claude 101, MCP, Claude Code, Claude Cowork, AI capabilities and limitations, and AI Fluency.'],
+  ['Ca', 'Claude Academy',   'cred',10, 5, 'Eight completion badges: Claude 101, MCP, Claude Code, Claude Cowork, AI capabilities and limitations, AI Fluency, and human-agent teams.'],
   ['Dd', 'Dissertation',     'cred',11, 5, 'Research Project Preparation 87% and Research Project Delivery 76%.'],
 ].map((r, i) => ({ n: i + 1, s: r[0], name: r[1], cat: r[2], col: r[3], row: r[4], desc: r[5], c: CATS[r[2]].c }));
 const bySym = Object.fromEntries(EL.map(e => [e.s, e]));
@@ -69,7 +69,7 @@ const COMPOUNDS = [
   { name: 'SOC Detection Lab', atoms: ['Py', 'Sg', 'Wz', 'Pt', 'Mi', 'Th'], d: 'Multi-stage detections across a simulated four-stage intrusion, deployable in Wazuh.', acts: [['Play Intrusion Replay', '../v37/index.html'], ['GitHub', 'https://github.com/shaddiegit/soc-detection-lab']] },
   { name: 'IOC Hunter', atoms: ['Py', 'Io', 'Pt', 'Rs'], d: 'Indicator lookups hardened against hostile input. 19/19 security tests passing.', acts: [['Try the demo', '../demos/ioc-hunter.html'], ['GitHub', 'https://github.com/shaddiegit/ioc-hunter']] },
   { name: 'Supply Chain Risk Framework', atoms: ['Vb', 'Ns', 'Tp', 'Nc', 'Dd'], d: 'A 15-criterion weighted vendor-risk model, tested against historical incidents and refined through UAT.', acts: [['Try the demo', '../demos/supply-chain-risk.html']] },
-  { name: 'Deutsche Bank support desk', atoms: ['Fd', 'Ou', 'Tm', 'Sn', 'Ng'], d: 'First-line Outlook and Teams support as an FDM consultant, working tickets in ServiceNow.', acts: [] },
+  { name: 'Deutsche Bank support desk', atoms: ['Fd', 'Ou', 'Tm', 'Sn', 'Ng'], d: 'Second-line Outlook and Teams support as an FDM consultant, working tickets in ServiceNow.', acts: [] },
 ];
 
 /* ───────── build the table ───────── */
