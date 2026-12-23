@@ -20,7 +20,7 @@ const EL = [
   ['Sh', 'Shadman',          'id',   1, 1, 'First-class cybersecurity graduate. Based in Birmingham, UK, with full right to work and no sponsorship needed.'],
   ['Cu', 'Coventry',         'id',  18, 1, 'Coventry University, BSc (Hons) Ethical Hacking and Cyber Security, 2023 to 2026.'],
   ['Py', 'Python',           'lang', 1, 2, 'Behind the detection lab, IOC Hunter and Mizan.'],
-  ['Go', 'Go',               'lang', 2, 2, 'ThreatWeave\'s concurrent feed collection.'],
+  ['Go', 'Go',               'lang', 2, 2, 'ThreatWeave\'s correlation engine.'],
   ['Ts', 'TypeScript',       'lang',13, 2, 'SecureView\'s typed data contracts.'],
   ['Ba', 'Bash',             'lang',14, 2, 'Shell automation on Linux.'],
   ['Vb', 'VBA',              'lang',15, 2, 'The scoring model in the dissertation.'],
@@ -64,7 +64,7 @@ const bySym = Object.fromEntries(EL.map(e => [e.s, e]));
 
 const COMPOUNDS = [
   { name: 'Mizan', atoms: ['Py', 'Ev', 'Pt'], d: 'An AI safety experiment: when training pushes against a safety limit, does a hard constraint hold where a soft penalty leaks? The fixed penalty overshot the limit and the barrier did not; two stronger standard methods matched the barrier.', acts: [['Try the demo', '../demos/agent-authorization.html'], ['GitHub', 'https://github.com/brownofficial69/project_mizan']] },
-  { name: 'ThreatWeave', atoms: ['Go', 'Cl', 'Mi', 'Io', 'Rs'], d: 'Four threat feeds pulled in parallel and correlated by ASN and ATT&CK overlap into dossiers. 5/5 concurrency tests passing.', acts: [['Try the demo', '../demos/threatweave.html'], ['GitHub', 'https://github.com/shaddiegit/threatweave']] },
+  { name: 'ThreatWeave', atoms: ['Go', 'Cl', 'Mi', 'Io', 'Rs'], d: 'A Go command-line tool that groups sample threat indicators sharing a hosting network (ASN) into clusters, rolls up severity and MITRE ATT&CK tactics, and can ask the Claude API for a written profile. 5 unit tests; live feeds are not built yet.', acts: [['Try the demo', '../demos/threatweave.html'], ['GitHub', 'https://github.com/shaddiegit/threatweave']] },
   { name: 'SecureView', atoms: ['Ts', 'Rc', 'Cl', 'Lo'], d: 'A SOC triage dashboard on typed LLM data contracts. 17/17 unit tests passing.', acts: [['Try the demo', '../demos/secureview.html'], ['GitHub', 'https://github.com/shaddiegit/secureview']] },
   { name: 'SOC Detection Lab', atoms: ['Py', 'Sg', 'Wz', 'Pt', 'Mi', 'Th'], d: 'Multi-stage detections across a simulated four-stage intrusion, deployable in Wazuh.', acts: [['Play Intrusion Replay', '../v37/index.html'], ['GitHub', 'https://github.com/shaddiegit/soc-detection-lab']] },
   { name: 'IOC Hunter', atoms: ['Py', 'Io', 'Pt', 'Rs'], d: 'Indicator lookups hardened against hostile input. 19/19 security tests passing.', acts: [['Try the demo', '../demos/ioc-hunter.html'], ['GitHub', 'https://github.com/shaddiegit/ioc-hunter']] },

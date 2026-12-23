@@ -34,14 +34,14 @@
       gloss: [['IOC', 'Indicator of compromise: an IP, domain, URL or file hash linked to malicious activity.'], ['Defang', 'Rewrite an indicator so it cannot be clicked, e.g. hxxp://evil[.]com.'], ['CSV injection', 'A spreadsheet value beginning with = + - or @ that runs as a formula.'], ['Hash', 'A fingerprint of a file (MD5, SHA-1, SHA-256) used to recognise known malware.']] },
     'threatweave': {
       tour: [['#feeds', 'Four feeds', 'Each sample feed reports indicators with an ASN and the ATT&CK techniques seen.'],
-        ['#run', 'Collect in parallel', 'All four are fetched at once, so the total time is the slowest feed, not the sum. The real tool does this with Go goroutines.'],
+        ['#run', 'Collect in parallel', 'All four are fetched at once, so the total time is the slowest feed, not the sum. This step is simulated here; the real tool has no live feeds yet.'],
         ['#filter', 'Filter', 'Narrow to an indicator, ASN or technique before correlating.'],
         ['#lg-graph', 'Correlation graph', 'Networks (ASNs) on the left, indicators in the middle, techniques on the right. Hover an indicator to trace its links.'],
         ['#out', 'Dossiers', 'Clusters are scored by size, how many feeds agree and how many techniques they share.']],
       quiz: [['Four feeds take 400, 700, 900 and 1100 ms. Fetched in parallel, the total is about…', ['3100 ms', '1100 ms', '400 ms'], 1, 'In parallel you wait for the slowest one. That is why concurrency matters for intelligence collection.'],
         ['Why does it help when two different feeds report the same indicator?', ['It is corroborated, so confidence goes up', 'It means the feeds are broken', 'It lowers the score'], 0, 'Independent sources agreeing is stronger evidence than one source alone.'],
         ['What is an ASN?', ['A malware family', 'A network operator\'s routing identity on the internet', 'A type of hash'], 1, 'An Autonomous System Number identifies a network. Many bad indicators in one ASN can point at the same infrastructure.']],
-      gloss: [['ASN', 'Autonomous System Number: identifies a network that routes its own IP ranges.'], ['Correlation', 'Linking separate observations that share something, such as a network or technique.'], ['Corroboration', 'Several independent sources reporting the same thing.'], ['Goroutine', 'Go\'s lightweight concurrent task; the real ThreatWeave pulls feeds with them.']] },
+      gloss: [['ASN', 'Autonomous System Number: identifies a network that routes its own IP ranges.'], ['Correlation', 'Linking separate observations that share something, such as a network or technique.'], ['Corroboration', 'Several independent sources reporting the same thing.'], ['Goroutine', 'Go\'s lightweight concurrent task, a common way to fetch several feeds at once.']] },
     'secureview': {
       tour: [['#filters', 'Filters', 'Narrow the queue by severity or status.'],
         ['#q', 'The queue', 'Highest priority first, so the analyst\'s next action is always at the top.'],

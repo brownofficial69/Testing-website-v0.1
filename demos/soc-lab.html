@@ -90,10 +90,10 @@ $('run').onclick=()=>{
  if($('e4').checked)E.filter(e=>e.type==='proc'&&/localgroup administrators/i.test(e.cmd)&&/\/add/i.test(e.cmd)).forEach(e=>{flag([e.id],'R4');F.push({r:'R4',sev:'medium',t:'Local admin added on '+e.host,d:`Event ${e.id}: ${e.cmd}`});});
  draw();$('sum').textContent=`${F.length} finding(s)`;
  $('find').innerHTML=F.length?F.map(f=>`<div class="rule"><span class="sev ${f.sev}">${f.sev}</span> <span class="tag">${f.r}</span> <b>${esc(f.t)}</b><p class="muted" style="margin-top:6px">${esc(f.d)}</p></div>`).join(''):'No detections. Try loosening the thresholds or windows.';};
-</script><script src="../diagrams.js?v=20261223"></script>
+</script><script src="../diagrams.js?v=20261224"></script>
 <script src="extra.js?v=20261223"></script>
-<script src="learn.js?v=20261223"></script>
-<script src="signature.js?v=20261223"></script>
+<script src="learn.js?v=20261224"></script>
+<script src="signature.js?v=20261224"></script>
 <script src="../fx.js?v=20261025"></script>
 <script src="../page-fx.js?v=20261030"></script>
 </body></html>

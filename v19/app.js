@@ -11,8 +11,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ───────── landmarks: one per project ───────── */
 const LM = [
   { id: 'tw', name: 'ThreatWeave Tower', col: '#36d7ff', shape: 'weave', ang: 0.0,
-    k: 'ThreatWeave · Go · 2026', d: 'A concurrent threat-intelligence CLI. It pulls four feeds in parallel, correlates indicators by ASN and MITRE ATT&CK overlap and writes structured dossiers with the Claude API.',
-    f: ['5/5 concurrency tests passing'], a: [['Try the demo', '../demos/threatweave.html'], ['GitHub', 'https://github.com/shaddiegit/threatweave']] },
+    k: 'ThreatWeave · Go · 2026', d: 'A Go command-line tool that groups sample threat indicators sharing a hosting network (ASN) into clusters, rolls up severity and MITRE ATT&CK tactics, and can ask the Claude API for a written profile.',
+    f: ['5 unit tests', 'Uses seven built-in sample indicators; live feeds are not built yet'], a: [['Try the demo', '../demos/threatweave.html'], ['GitHub', 'https://github.com/shaddiegit/threatweave']] },
   { id: 'sv', name: 'SecureView Center', col: '#5b8cff', shape: 'screen', ang: 1.05,
     k: 'SecureView · TypeScript, React · 2026', d: 'A SOC triage dashboard that prioritises alerts and gives remediation guidance, built on typed LLM data contracts.',
     f: ['17/17 unit tests passing'], a: [['Try the demo', '../demos/secureview.html'], ['GitHub', 'https://github.com/shaddiegit/secureview']] },
