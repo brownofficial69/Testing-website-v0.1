@@ -78,10 +78,10 @@ const safeCell=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.re
 const dl=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href);};
 $('csv').onclick=()=>dl('iocs.csv','type,indicator,notes\n'+OUT.filter(r=>r.type!=='rejected').map(r=>[r.type,r.norm,r.notes.join('; ')].map(safeCell).join(',')).join('\n'),'text/csv');
 $('json').onclick=()=>dl('iocs.json',JSON.stringify(OUT.filter(r=>r.type!=='rejected').map(({type,norm,notes})=>({type,indicator:norm,notes})),null,2),'application/json');
-</script><script src="../diagrams.js?v=20261223"></script>
+</script><script src="../diagrams.js?v=20261224"></script>
 <script src="extra.js?v=20261223"></script>
-<script src="learn.js?v=20261223"></script>
-<script src="signature.js?v=20261223"></script>
+<script src="learn.js?v=20261224"></script>
+<script src="signature.js?v=20261224"></script>
 <script src="../fx.js?v=20261025"></script>
 <script src="../page-fx.js?v=20261030"></script>
 </body></html>

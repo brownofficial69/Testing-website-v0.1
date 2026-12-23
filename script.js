@@ -8,16 +8,16 @@ const PROJECTS = {
     category: 'Threat Intelligence / CTI',
     icon: 'fas fa-brain',
     iconClass: 'green-icon',
-    description: 'ThreatWeave is an AI-powered threat intelligence correlation engine written in Go. It aggregates Indicators of Compromise (IOCs) from multiple threat intelligence feeds and groups them into meaningful threat clusters using three prioritised signals: shared Autonomous System Number (ASN), temporal proximity of observations, and overlapping MITRE ATT&CK tactics. When configured with an Anthropic Claude API key, the engine generates professional CTI analyst narratives describing threat actor profiles, objectives, and recommended defensive measures.',
+    description: 'A Go command-line tool that groups sample threat indicators sharing a hosting network (ASN) into clusters, rolls up severity and MITRE ATT&CK tactics, and can ask the Claude API for a written profile.',
     highlights: [
-      'Threat clustering by shared ASN, temporal proximity, and overlapping MITRE ATT&CK tactics',
-      'AI-generated threat actor profiles and narratives using the Claude API',
-      'Automated Markdown report export for stakeholder-ready intelligence products',
-      'Commands: <code>correlate</code>, <code>profile</code>, <code>report</code>, <code>demo</code>',
-      'Static Go binary — no runtime dependencies, deployable anywhere',
-      'MIT licensed and open source'
+      'Groups indicators that share an Autonomous System Number (ASN), a sign of shared hosting',
+      'Rolls up severity, confidence and MITRE ATT&CK tactics for each cluster',
+      'Optional threat-actor profile written by the Claude API, with a plain template when no key is set',
+      'Exports a Markdown report. Commands: <code>correlate</code>, <code>profile</code>, <code>report</code>, <code>demo</code>',
+      'Five unit tests on the correlation logic',
+      'Runs on seven built-in sample indicators; live feeds are not built yet'
     ],
-    tech: ['Go', 'Claude AI API', 'MITRE ATT&CK', 'Goroutines', 'CTI Workflows'],
+    tech: ['Go', 'Claude API', 'MITRE ATT&CK', 'CTI workflows'],
     mitre: [
       { id: 'T1071', name: 'Application Layer Protocol (C2 communications)' },
       { id: 'T1041', name: 'Exfiltration Over C2 Channel' },

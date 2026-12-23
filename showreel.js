@@ -25,7 +25,7 @@ const NAMES = [
 const LEARN = [
   ['Who this is', 'Security engineering for AI agents and for the systems around them: detection, threat intelligence and authorization.', 'Press Play, or pick any chapter.'],
   ['Separation of duties', 'The agent proposes an action, the critic argues against it, and the mediator applies a fixed policy without reading the agent\'s reasoning, so a persuasive prompt cannot talk its way past the decision.', 'Click an agent to see its job. Click the verdict bar to step through allow, deny and escalate.'],
-  ['Correlation', 'Linking projects, skills and frameworks shows clusters, the same way ThreatWeave groups indicators that share an ASN or an ATT&CK technique.', 'Drag to rotate the graph. Click a bright node.'],
+  ['Correlation', 'Linking projects, skills and frameworks shows clusters, the same way ThreatWeave groups indicators that share an ASN.', 'Drag to rotate the graph. Click a bright node.'],
   ['Defence in depth', 'Each stage of an intrusion maps to a MITRE ATT&CK technique and a Sigma rule. Catching it early means less damage; a gap in coverage means it gets further.', 'Click a rule to switch it off and watch where the intrusion is caught instead.'],
   ['Tamper evidence', 'Each block stores the SHA-256 hash of its content plus the previous hash. Change one block and every hash after it changes, so the edit cannot hide.', 'Click any block to edit it. The hashes are computed live in your browser.'],
   ['Get in touch', 'Seeking junior security-engineering and AI-evaluation roles in the UK.', 'The contact section is just below.'],
@@ -128,7 +128,7 @@ const GRAPH = (() => { const pts = []; for (let i = 0; i < 74; i++) { const a = 
   const ed = []; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]); if (d < 0.5) ed.push([i, j]); } return { pts, ed }; })();
 const KEYS = ['ThreatWeave', 'SecureView', 'SOC Lab', 'IOC Hunter', 'Mizan', 'Supply Chain Risk'];
 const KEYINFO = [
-  'Concurrent Go CLI that pulls four threat feeds and correlates indicators by ASN and ATT&CK technique.',
+  'Go CLI that groups sample indicators sharing a hosting network and rolls up severity and tactics.',
   'SOC triage dashboard: a prioritised alert queue with remediation guidance.',
   'Sigma rules and time-window correlation over a four-stage simulated intrusion, deployed in Wazuh.',
   'Classifies and sanitises messy indicators, checks four intel sources and returns one verdict.',

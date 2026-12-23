@@ -84,10 +84,10 @@ $('tamper').onclick=()=>{if(ledger.length){ledger[0].text+=' (edited)';drawChain
 $('verify').onclick=async()=>{let prev='0'.repeat(64);for(let i=0;i<ledger.length;i++){const h=await sha(prev+ledger[i].text);if(h!==ledger[i].hash||ledger[i].prev!==prev){drawChain(i);$('vres').innerHTML=`<span class="bad">Integrity check failed at entry ${i+1}.</span>`;return;}prev=ledger[i].hash;}drawChain();$('vres').innerHTML=ledger.length?'<span class="ok">Chain intact.</span>':'Ledger is empty.';};
 $('reset').onclick=()=>{ledger=[];drawChain();$('vres').textContent='';};
 drawChain();
-</script><script src="../diagrams.js?v=20261223"></script>
+</script><script src="../diagrams.js?v=20261224"></script>
 <script src="extra.js?v=20261223"></script>
-<script src="learn.js?v=20261223"></script>
-<script src="signature.js?v=20261223"></script>
+<script src="learn.js?v=20261224"></script>
+<script src="signature.js?v=20261224"></script>
 <script src="../fx.js?v=20261025"></script>
 <script src="../page-fx.js?v=20261030"></script>
 </body></html>

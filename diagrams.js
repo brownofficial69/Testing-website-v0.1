@@ -50,13 +50,12 @@ const SPECS = {
       { id: 'hu', x: 190, y: 236, t: 'Human gate', sub: 'exact-request token', k: 'n' },
       { id: 'tl', x: 600, y: 60, t: 'Tools', sub: 'least privilege', k: 'b' }, { id: 'lg', x: 600, y: 190, t: 'Memory ledger', sub: 'hash chain', k: 'd' } ],
     edges: [['op', 'ad', 'r', 'l', 'mission'], ['ad', 'ev', 'r', 'l', 'proposal'], ['ad', 'mz', 'r', 'l', 'request'], ['ev', 'mz', 'b', 't', 'findings', 'c'], ['hu', 'mz', 'r', 'l', 'token', 'n'], ['mz', 'tl', 'r', 'l', 'allow', 'b'], ['mz', 'lg', 'r', 'l', 'screened write', 'd']] },
-  'threatweave': { id: 'b', alt: 'Architecture: four threat feeds are collected concurrently, normalised, correlated by ASN and MITRE ATT&CK overlap, and written up as dossiers with the Claude API.', h: 290,
+  'threatweave': { id: 'b', alt: 'Architecture: seven built-in sample indicators are grouped by shared ASN, scored with rolled-up severity and MITRE ATT&CK tactics, then exported as a Markdown report with an optional Claude API profile.', h: 250,
     nodes: [
-      { id: 'f1', x: 10, y: 14, w: 100, h: 38, t: 'Feed 1', k: 'n' }, { id: 'f2', x: 10, y: 74, w: 100, h: 38, t: 'Feed 2', k: 'n' }, { id: 'f3', x: 10, y: 134, w: 100, h: 38, t: 'Feed 3', k: 'n' }, { id: 'f4', x: 10, y: 194, w: 100, h: 38, t: 'Feed 4', k: 'n' },
-      { id: 'co', x: 190, y: 90, t: 'Collectors', sub: 'concurrent (Go)', k: 'b' }, { id: 'no', x: 370, y: 90, t: 'Normalise', sub: 'one IOC shape', k: 'a' },
-      { id: 'cr', x: 550, y: 90, w: 190, t: 'Correlate', sub: 'ASN · MITRE ATT&CK overlap', k: 'c' },
-      { id: 'dz', x: 550, y: 200, w: 190, t: 'Dossier', sub: 'structured, with Claude API', k: 'd' } ],
-    edges: [['f1', 'co', 'r', 'l'], ['f2', 'co', 'r', 'l'], ['f3', 'co', 'r', 'l'], ['f4', 'co', 'r', 'l'], ['co', 'no', 'r', 'l'], ['no', 'cr', 'r', 'l'], ['cr', 'dz', 'b', 't', 'clusters', 'c']] },
+      { id: 'sm', x: 10, y: 100, w: 140, t: 'Sample indicators', sub: '7, built in', k: 'n' }, { id: 'gr', x: 200, y: 100, w: 140, t: 'Group', sub: 'by shared ASN', k: 'b' },
+      { id: 'ro', x: 390, y: 100, w: 150, t: 'Roll up', sub: 'severity · tactics', k: 'a' },
+      { id: 'cl', x: 590, y: 30, w: 150, t: 'Profile', sub: 'Claude API, optional', k: 'd' }, { id: 'rp', x: 590, y: 170, w: 150, t: 'Report', sub: 'Markdown', k: 'c' } ],
+    edges: [['sm', 'gr', 'r', 'l'], ['gr', 'ro', 'r', 'l', 'clusters', 'b'], ['ro', 'cl', 'r', 'l', '', 'd'], ['ro', 'rp', 'r', 'l', '', 'c']] },
   'secureview': { id: 'c', alt: 'Architecture: alerts enter a prioritised queue, the Claude API returns triage that must fit a typed data contract, and the dashboard shows guidance and reports.', h: 250,
     nodes: [
       { id: 'al', x: 10, y: 100, t: 'Alerts', sub: 'live queue', k: 'n' }, { id: 'tq', x: 180, y: 100, t: 'Prioritise', sub: 'by severity', k: 'a' },

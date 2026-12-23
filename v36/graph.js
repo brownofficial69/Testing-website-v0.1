@@ -30,8 +30,8 @@ const N = [
     facts: ['The fixed penalty overshot the limit and the barrier did not; two stronger standard methods matched the barrier.', 'Follow-up runs declared in git before they ran', 'Inconclusive runs are published too'],
     actions: [['Try the demo', '../demos/agent-authorization.html'], ['GitHub', 'https://github.com/brownofficial69/project_mizan']] },
   { id: 'tw', g: 'build', label: 'ThreatWeave', kind: 'Project · Go · 2026',
-    desc: 'A concurrent threat-intelligence CLI. It pulls four feeds in parallel, correlates indicators by ASN and MITRE ATT&CK overlap, and writes structured dossiers with the Claude API.',
-    facts: ['5/5 concurrency tests passing', 'This graph borrows its idea: correlate groups nodes the way ThreatWeave groups IOCs'],
+    desc: 'A Go command-line tool that groups sample threat indicators sharing a hosting network (ASN) into clusters, rolls up severity and MITRE ATT&CK tactics, and can ask the Claude API for a written profile.',
+    facts: ['5 unit tests', 'Uses seven built-in sample indicators; live feeds are not built yet', 'This graph borrows its idea: correlate groups nodes the way ThreatWeave groups IOCs'],
     actions: [['Try the demo', '../demos/threatweave.html'], ['GitHub', 'https://github.com/shaddiegit/threatweave']] },
   { id: 'sv', g: 'build', label: 'SecureView', kind: 'Project · TypeScript, React · 2026',
     desc: 'A SOC triage dashboard that prioritises alerts and gives remediation guidance, built on typed LLM data contracts.',
@@ -50,7 +50,7 @@ const N = [
     actions: [['Try the demo', '../demos/supply-chain-risk.html']] },
 
   /* ai */
-  { id: 'claude', g: 'ai', label: 'Claude API', kind: 'AI · Anthropic SDK', desc: 'Used in ThreatWeave for dossiers and SecureView for triage, and studied through Claude Academy coursework.' },
+  { id: 'claude', g: 'ai', label: 'Claude API', kind: 'AI · Anthropic SDK', desc: 'Used in ThreatWeave for optional cluster profiles and SecureView for triage, and studied through Claude Academy coursework.' },
   { id: 'mcp', g: 'ai', label: 'MCP', kind: 'AI · Model Context Protocol', desc: 'Model Context Protocol fundamentals, covered in the Claude Academy courses.' },
   { id: 'evals', g: 'ai', label: 'Evaluation design', kind: 'AI · evaluation', desc: 'Designing tests that show what an AI system can and cannot be trusted to do.' },
   { id: 'toolctl', g: 'ai', label: 'Tool-use controls', kind: 'AI · agent safety', desc: 'Limiting which tools an agent can call and under what conditions.' },
@@ -69,7 +69,7 @@ const N = [
 
   /* engineering */
   { id: 'py', g: 'eng', label: 'Python', kind: 'Language', desc: 'Used for the detection lab, IOC Hunter and Mizan.' },
-  { id: 'go', g: 'eng', label: 'Go', kind: 'Language', desc: 'Used for ThreatWeave\'s concurrent feed collection.' },
+  { id: 'go', g: 'eng', label: 'Go', kind: 'Language', desc: 'Used for ThreatWeave\'s correlation engine.' },
   { id: 'ts', g: 'eng', label: 'TypeScript', kind: 'Language', desc: 'Used for SecureView\'s typed data contracts.' },
   { id: 'react', g: 'eng', label: 'React', kind: 'Framework', desc: 'The front end of SecureView.' },
   { id: 'bash', g: 'eng', label: 'Bash', kind: 'Language', desc: 'Shell automation on Linux.' },
@@ -378,7 +378,7 @@ $('correlate').addEventListener('click', () => {
   clustered = !clustered; alpha = 1; select(-1);
   $('correlate').setAttribute('aria-pressed', String(clustered));
   $('corrLabel').textContent = clustered ? 'Weave back' : 'Correlate';
-  const h = $('hint'); h.textContent = clustered ? 'Clustered by discipline, the way ThreatWeave groups indicators by shared ASN and MITRE tactic' : 'Woven back into the full graph'; h.classList.remove('gone');
+  const h = $('hint'); h.textContent = clustered ? 'Clustered by discipline, the way ThreatWeave groups indicators by shared ASN' : 'Woven back into the full graph'; h.classList.remove('gone');
   clearTimeout(hideHint.t); hideHint.t = setTimeout(() => h.classList.add('gone'), 4200);
 });
 $('spin').addEventListener('click', () => { const on = !controls.autoRotate; controls.autoRotate = on; $('spin').setAttribute('aria-pressed', String(on)); });

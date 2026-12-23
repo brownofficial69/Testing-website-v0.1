@@ -14,7 +14,7 @@
 </head>
 <body>
 <div class="top"><h1>Threat<span>Weave</span> demo</h1><nav><a href="index.html">All demos</a><a href="../versions.html">Portfolio</a></nav></div>
-<div class="notice"><b>Sample data, runs in your browser.</b> This mirrors the idea of ThreatWeave (parallel feed collection, then correlation by ASN and MITRE ATT&amp;CK overlap). The real tool is a Go CLI that also uses the Claude API; this demo does neither. IPs and ASNs are reserved documentation values.</div>
+<div class="notice"><b>Sample data, runs in your browser.</b> The real tool is a Go CLI that groups seven built-in sample indicators by ASN and can use the Claude API. It does not collect live feeds yet; the four feeds and the parallel fetch here only illustrate that step. IPs and ASNs are reserved documentation values.</div>
 <main>
 <div class="grid2">
 <div class="card"><h2>1. Collect feeds in parallel</h2>
@@ -46,10 +46,10 @@ $('feeds').innerHTML=FEEDS.map((f,i)=>`<div class="feed"><span><i class="dot" id
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function pull(f,i){$('d'+i).className='dot run';$('t'+i).textContent='fetching…';const t0=performance.now();await new Promise(r=>setTimeout(r,f.ms));$('d'+i).className='dot done';$('t'+i).textContent=`${f.items.length} IOCs · ${Math.round(performance.now()-t0)} ms`;return f.items.map(([ioc,asn,tech,note])=>({ioc,asn,tech,note,feed:f.name}));}
 $('run').onclick=async()=>{
- $('run').disabled=true;$('status').textContent='Fetching 4 feeds concurrently…';const t0=performance.now();
+ $('run').disabled=true;$('status').textContent='Simulating 4 feeds in parallel…';const t0=performance.now();
  let all=(await Promise.all(FEEDS.map(pull))).flat();
  const q=$('filter').value.trim().toLowerCase();if(q)all=all.filter(r=>(r.ioc+r.tech.join(' ')+r.asn).toLowerCase().includes(q));
- $('status').textContent=`Done in ${Math.round(performance.now()-t0)} ms (wall clock, feeds ran in parallel)`;
+ $('status').textContent=`Done in ${Math.round(performance.now()-t0)} ms (simulated fetch, in parallel)`;
  correlate(all);$('run').disabled=false;};
 function correlate(rows){
  const byIoc={};rows.forEach(r=>{(byIoc[r.ioc]??={ioc:r.ioc,asn:r.asn,feeds:new Set(),tech:new Set(),notes:new Set()});const o=byIoc[r.ioc];o.feeds.add(r.feed);r.tech.forEach(t=>o.tech.add(t));o.notes.add(r.note);});
@@ -66,10 +66,10 @@ function correlate(rows){
  <p class="muted">${c.list.length} IOCs, ${c.corrob} feed sightings.</p>
  <p style="margin-top:8px"><b>Shared ATT&amp;CK techniques:</b> ${c.shared.length?c.shared.map(([t,n])=>`<span class="tag">${t} ${esc(TECH[t]||'')} ×${n}</span>`).join(''):'<span class="muted">none</span>'}</p>
  <table><thead><tr><th>IOC</th><th>Reported by</th><th>Techniques</th><th>Notes</th></tr></thead><tbody>${c.list.map(o=>`<tr><td class="mono">${esc(o.ioc)}</td><td>${[...o.feeds].map(esc).join('<br>')}</td><td>${[...o.tech].map(t=>`<span class="tag">${t}</span>`).join('')}</td><td>${[...o.notes].map(esc).join('; ')}</td></tr>`).join('')}</tbody></table></div>`).join('');}
-</script><script src="../diagrams.js?v=20261223"></script>
+</script><script src="../diagrams.js?v=20261224"></script>
 <script src="extra.js?v=20261223"></script>
-<script src="learn.js?v=20261223"></script>
-<script src="signature.js?v=20261223"></script>
+<script src="learn.js?v=20261224"></script>
+<script src="signature.js?v=20261224"></script>
 <script src="../fx.js?v=20261025"></script>
 <script src="../page-fx.js?v=20261030"></script>
 </body></html>
