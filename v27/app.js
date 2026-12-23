@@ -19,7 +19,7 @@ const CATS = {
 const EL = [
   ['Sh', 'Shadman',          'id',   1, 1, 'First-class cybersecurity graduate. Based in Birmingham, UK, with full right to work and no sponsorship needed.'],
   ['Cu', 'Coventry',         'id',  18, 1, 'Coventry University, BSc (Hons) Ethical Hacking and Cyber Security, 2023 to 2026.'],
-  ['Py', 'Python',           'lang', 1, 2, 'Behind the detection lab, IOC Hunter and ADAM / EVE / Mizan.'],
+  ['Py', 'Python',           'lang', 1, 2, 'Behind the detection lab, IOC Hunter and Mizan.'],
   ['Go', 'Go',               'lang', 2, 2, 'ThreatWeave\'s concurrent feed collection.'],
   ['Ts', 'TypeScript',       'lang',13, 2, 'SecureView\'s typed data contracts.'],
   ['Ba', 'Bash',             'lang',14, 2, 'Shell automation on Linux.'],
@@ -28,7 +28,7 @@ const EL = [
   ['Gi', 'Git / GitHub',     'eng', 17, 2, 'Version control for every project.'],
   ['Rs', 'REST APIs',        'eng', 18, 2, 'Feed and service integration across the projects.'],
   ['Lx', 'Linux',            'eng',  1, 3, 'The working environment for security tooling.'],
-  ['Pt', 'pytest',           'eng',  2, 3, 'Test suites behind the detection lab, IOC Hunter and ADAM / EVE / Mizan.'],
+  ['Pt', 'pytest',           'eng',  2, 3, 'Test suites behind the detection lab, IOC Hunter and Mizan.'],
   ['Mi', 'MITRE ATT&CK',     'det', 13, 3, 'The shared language for mapping detections to adversary techniques.'],
   ['Sg', 'Sigma',            'det', 14, 3, 'Vendor-neutral detection rules written as YAML.'],
   ['Wz', 'Wazuh',            'det', 15, 3, 'Open-source security monitoring, the deployment target for the lab\'s rules.'],
@@ -63,7 +63,7 @@ const EL = [
 const bySym = Object.fromEntries(EL.map(e => [e.s, e]));
 
 const COMPOUNDS = [
-  { name: 'ADAM / EVE / Mizan', atoms: ['Py', 'Lp', 'Tc', 'Me', 'Ev', 'Pt'], d: 'Proposals, adversarial critique and independent policy mediation, kept apart. 21/21 Phase-8 and 7/7 concept tests passing.', acts: [['Try the demo', '../demos/adam-eve-mizan.html'], ['GitHub', 'https://github.com/brownofficial69/adam-eve-mizan']] },
+  { name: 'Mizan', atoms: ['Py', 'Ev', 'Pt'], d: 'An AI safety experiment: when training pushes against a safety limit, does a hard constraint hold where a soft penalty leaks? The fixed penalty overshot the limit and the barrier did not; two stronger standard methods matched the barrier.', acts: [['Try the demo', '../demos/agent-authorization.html'], ['GitHub', 'https://github.com/brownofficial69/project_mizan']] },
   { name: 'ThreatWeave', atoms: ['Go', 'Cl', 'Mi', 'Io', 'Rs'], d: 'Four threat feeds pulled in parallel and correlated by ASN and ATT&CK overlap into dossiers. 5/5 concurrency tests passing.', acts: [['Try the demo', '../demos/threatweave.html'], ['GitHub', 'https://github.com/shaddiegit/threatweave']] },
   { name: 'SecureView', atoms: ['Ts', 'Rc', 'Cl', 'Lo'], d: 'A SOC triage dashboard on typed LLM data contracts. 17/17 unit tests passing.', acts: [['Try the demo', '../demos/secureview.html'], ['GitHub', 'https://github.com/shaddiegit/secureview']] },
   { name: 'SOC Detection Lab', atoms: ['Py', 'Sg', 'Wz', 'Pt', 'Mi', 'Th'], d: 'Multi-stage detections across a simulated four-stage intrusion, deployable in Wazuh.', acts: [['Play Intrusion Replay', '../v37/index.html'], ['GitHub', 'https://github.com/shaddiegit/soc-detection-lab']] },

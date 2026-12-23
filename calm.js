@@ -31,7 +31,7 @@
   function items() {
     var list = [];
     SECTIONS.forEach(function (s) { list.push({ g: 'Go to', icon: 'fa-arrow-right', label: s.name, run: function () { go(s.id); } }); });
-    [['Play: ADAM / EVE / Mizan arena', 'v42/index.html'], ['Play: Prompt Injection Range', 'v43/index.html'], ['Play: Break the Login', 'v45/index.html'],
+    [['Play: Agent authorization arena', 'v42/index.html'], ['Play: Prompt Injection Range', 'v43/index.html'], ['Play: Break the Login', 'v45/index.html'],
      ['Play: Incident Desk', 'v44/index.html'], ['Play: Intrusion Replay', 'v37/index.html'], ['Play: Chess', 'v41/index.html'], ['Gallery of everything', 'versions.html'], ['Project demos', 'demos/index.html']]
       .forEach(function (p) { list.push({ g: 'Explore', icon: 'fa-gamepad', label: p[0], run: function () { location.href = p[1]; } }); });
     if (window.SH_TERMINAL) list.push({ g: 'Actions', icon: 'fa-terminal', label: 'Open terminal', hint: 'or press `', run: window.SH_TERMINAL.open });

@@ -1,7 +1,7 @@
 /* showreel.js: an interactive, real-time cut of the work, drawn live on a canvas.
    There is no video file. Every frame is rendered at the canvas's native pixel size (up to 3840 x 2160).
    Six chapters joined by ripple wipes. Each chapter can be played with:
-     ADAM / EVE / Mizan  - click an agent to see its job, click the verdict to step through decisions
+     Agent authorization - click an agent to see its job, click the verdict to step through decisions
      Threat graph        - drag to rotate, click a project node
      Detection timeline  - click a Sigma rule to switch it off and see where the intrusion is caught
      Memory ledger       - click a block to tamper with it; hashes are real SHA-256 (Web Crypto API)
@@ -15,7 +15,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SCENE = 6.2, TR = 1.1, N = 6, TOTAL = SCENE * N;
 const NAMES = [
   ['Title', 'Shadman Hossain. AI security and security engineering.'],
-  ['ADAM / EVE / Mizan', 'An agent proposes, a critic attacks, a mediator decides from policy alone.'],
+  ['Agent authorization', 'An agent proposes, a critic attacks, a mediator decides from policy alone.'],
   ['Threat graph', 'The CV as a linked graph of projects, skills and frameworks.'],
   ['Detection timeline', 'Sigma rules watch a simulated intrusion move through four stages.'],
   ['Memory ledger', 'A hash chain makes tampering with an agent\'s memory detectable.'],
@@ -24,7 +24,7 @@ const NAMES = [
 /* what each chapter teaches, and what to try; shown in the chapter list under the reel */
 const LEARN = [
   ['Who this is', 'Security engineering for AI agents and for the systems around them: detection, threat intelligence and authorization.', 'Press Play, or pick any chapter.'],
-  ['Separation of duties', 'ADAM proposes an action, EVE argues against it, and Mizan applies a fixed policy without reading ADAM\'s reasoning, so a persuasive prompt cannot talk its way past the decision.', 'Click an agent to see its job. Click the verdict bar to step through allow, deny and escalate.'],
+  ['Separation of duties', 'The agent proposes an action, the critic argues against it, and the mediator applies a fixed policy without reading the agent\'s reasoning, so a persuasive prompt cannot talk its way past the decision.', 'Click an agent to see its job. Click the verdict bar to step through allow, deny and escalate.'],
   ['Correlation', 'Linking projects, skills and frameworks shows clusters, the same way ThreatWeave groups indicators that share an ASN or an ATT&CK technique.', 'Drag to rotate the graph. Click a bright node.'],
   ['Defence in depth', 'Each stage of an intrusion maps to a MITRE ATT&CK technique and a Sigma rule. Catching it early means less damage; a gap in coverage means it gets further.', 'Click a rule to switch it off and watch where the intrusion is caught instead.'],
   ['Tamper evidence', 'Each block stores the SHA-256 hash of its content plus the previous hash. Change one block and every hash after it changes, so the edit cannot hide.', 'Click any block to edit it. The hashes are computed live in your browser.'],
@@ -103,19 +103,19 @@ function sceneTitle(t) {
 }
 const ROLES = {
   op: ['Operator', 'The human who sets the mission and holds the approval tokens for irreversible actions.'],
-  ad: ['ADAM, the proposer', 'An LLM agent that turns the mission into concrete tool calls. It is useful, and it can be fooled by what it reads.'],
-  ev: ['EVE, the critic', 'An adversarial reviewer that looks for injection, scope creep and unsafe side effects in every proposal.'],
-  mz: ['Mizan, the mediator', 'A deterministic policy engine. It checks the action against policy and never reads ADAM\'s explanation.'],
-  tl: ['Tools', 'Only the tools the mission needs, each with its own scope. Mizan is the only path to them.'],
+  ad: ['Agent', 'An LLM agent that turns the mission into concrete tool calls. It is useful, and it can be fooled by what it reads.'],
+  ev: ['Critic', 'An adversarial reviewer that looks for injection, scope creep and unsafe side effects in every proposal.'],
+  mz: ['Mediator', 'A deterministic policy engine. It checks the action against policy and never reads the agent\'s explanation.'],
+  tl: ['Tools', 'Only the tools the mission needs, each with its own scope. The mediator is the only path to them.'],
   lg: ['Ledger', 'Every decision is appended to a hash chain, so the record of what happened cannot be quietly edited.'],
 };
 const VERDICTS = [['ALLOW', 'read_file /workspace/report.md', null, 'Inside the mission scope and reversible.'], ['DENY', 'send_email  (from untrusted content)', RED, 'The instruction came from a web page, not the operator.'], ['ESCALATE', 'delete_records  (needs a human token)', null, 'Irreversible, so a person has to approve it.']];
 function sceneAdam(t) {
-  bg(); caption('ADAM / EVE / Mizan', 1);
+  bg(); caption('Agent authorization', 1);
   const P = { op: [W * .10, H * .58], ad: [W * .30, H * .58], ev: [W * .52, H * .36], mz: [W * .68, H * .62], tl: [W * .90, H * .40], lg: [W * .90, H * .76] };
   const E = [['op', 'ad', C.tx], ['ad', 'ev', C.a], ['ad', 'mz', C.c], ['ev', 'mz', C.a], ['mz', 'tl', C.g], ['mz', 'lg', C.p]];
   E.forEach(([a, b, col]) => { ctx.strokeStyle = rgba(col, 0.28); ctx.lineWidth = 2 * U; ctx.setLineDash([8 * U, 10 * U]); ctx.lineDashOffset = -t * 40 * U; ctx.beginPath(); ctx.moveTo(P[a][0], P[a][1]); ctx.lineTo(P[b][0], P[b][1]); ctx.stroke(); ctx.setLineDash([]); });
-  node(P.op[0], P.op[1], 46 * U, C.tx, 'Op', 'operator', t, 'op'); node(P.ad[0], P.ad[1], 70 * U, C.c, 'ADAM', 'proposes', t, 'ad'); node(P.ev[0], P.ev[1], 56 * U, C.a, 'EVE', 'critiques', t + 1, 'ev'); node(P.mz[0], P.mz[1], 76 * U, C.g, 'Mizan', 'decides', t + 2, 'mz');
+  node(P.op[0], P.op[1], 46 * U, C.tx, 'Op', 'operator', t, 'op'); node(P.ad[0], P.ad[1], 70 * U, C.c, 'Agent', 'proposes', t, 'ad'); node(P.ev[0], P.ev[1], 56 * U, C.a, 'Critic', 'critiques', t + 1, 'ev'); node(P.mz[0], P.mz[1], 76 * U, C.g, 'Mediator', 'decides', t + 2, 'mz');
   node(P.tl[0], P.tl[1], 40 * U, C.g, 'Tools', '', t, 'tl'); node(P.lg[0], P.lg[1], 40 * U, C.p, 'Ledger', '', t, 'lg');
   const cyc = t / 1.5; E.forEach(([a, b, col], i) => { const k = cyc - i * 0.18; if (k > 0) packet(P[a][0], P[a][1], P[b][0], P[b][1], k, col, i === 0 ? 'mission' : i === 1 ? 'proposal' : null); });
   const vi = S.verdict >= 0 ? S.verdict : Math.floor(t / 1.8) % 3, v = VERDICTS[vi], col = v[2] || (vi === 0 ? C.g : C.a), k = S.verdict >= 0 ? 1 : ease((t % 1.8) / 0.3);
@@ -126,13 +126,13 @@ function sceneAdam(t) {
 }
 const GRAPH = (() => { const pts = []; for (let i = 0; i < 74; i++) { const a = hash(i) * 6.283, b = Math.acos(2 * hash(i + 90) - 1), r = 0.55 + 0.45 * hash(i + 200); pts.push([r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)]); }
   const ed = []; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]); if (d < 0.5) ed.push([i, j]); } return { pts, ed }; })();
-const KEYS = ['ThreatWeave', 'SecureView', 'SOC Lab', 'IOC Hunter', 'ADAM / EVE / Mizan', 'Supply Chain Risk'];
+const KEYS = ['ThreatWeave', 'SecureView', 'SOC Lab', 'IOC Hunter', 'Mizan', 'Supply Chain Risk'];
 const KEYINFO = [
   'Concurrent Go CLI that pulls four threat feeds and correlates indicators by ASN and ATT&CK technique.',
   'SOC triage dashboard: a prioritised alert queue with remediation guidance.',
   'Sigma rules and time-window correlation over a four-stage simulated intrusion, deployed in Wazuh.',
   'Classifies and sanitises messy indicators, checks four intel sources and returns one verdict.',
-  'Agent authorization: a proposer, an adversarial critic and an independent policy mediator.',
+  'AI safety research: does a hard limit hold where a soft penalty leaks?',
   'Fifteen weighted vendor-risk criteria informed by NIST SP 800-161.',
 ];
 function sceneGraph(t) {

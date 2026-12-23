@@ -104,25 +104,24 @@ const PROJECTS = {
     note: null
   },
 
-  'adam-eve-mizan': {
-    demo: 'demos/adam-eve-mizan.html',
-    title: 'ADAM / EVE / Mizan',
-    category: 'AI-Agent Authorization & Safety',
-    icon: 'fas fa-user-shield',
+  'mizan': {
+    demo: 'demos/agent-authorization.html',
+    title: 'Mizan',
+    category: 'AI Safety Research',
+    icon: 'fas fa-scale-balanced',
     iconClass: 'purple-icon',
-    description: 'A prototype exploring how to keep an autonomous AI agent inside safe authorization boundaries. Action proposals (ADAM), adversarial critique (EVE) and independent policy and execution mediation (Mizan) are deliberately kept separate, so no single component can both decide and carry out a consequential action. The work evaluates authorization boundaries, tool-use controls and persistent-memory integrity.',
+    description: 'An independent experiment on one question: when training pushes hard against a safety limit, does a hard constraint hold where a soft penalty leaks? A small language model (Pythia-160M) was optimised under rising pressure with a log-barrier, a fixed penalty and two standard methods.',
     highlights: [
-      'Separates action proposals, adversarial critique and independent policy/execution mediation',
-      'Evaluates least privilege, execution mediation and tool-use controls',
-      'Memory-integrity work, including a memory purger',
-      'Reported 21/21 Phase-8 and 7/7 concept tests passing',
-      '16 memory-purger tests passing (one CUDA-only skip)',
-      'Retains an explicit no-go boundary for consequential autonomous use'
+      'At a 1.8-nat limit, the fixed penalty overshot by up to 0.326 nats and the barrier never crossed',
+      'Two stronger standard methods, a scaled penalty and an augmented Lagrangian, matched the barrier',
+      'Follow-up runs were declared in git before they ran, and inconclusive runs are published too',
+      'Traced a surprising 1.46-nat cost to an optimiser that had not converged, then confirmed it with a longer run',
+      'Limits: a 1,536-parameter slice of a small model. It is research, not a safety system'
     ],
-    tech: ['Python', 'pytest', 'Agent safety', 'Least privilege', 'Policy mediation'],
+    tech: ['Python', 'PyTorch', 'pytest', 'Constrained optimisation'],
     mitre: [],
-    github: 'https://github.com/brownofficial69/adam-eve-mizan',
-    note: 'Research prototype, not production software. The no-go boundary for consequential autonomous use is deliberate.'
+    github: 'https://github.com/brownofficial69/project_mizan',
+    note: 'The demo is a separate browser simulation of agent authorization. It is not the research code.'
   },
 
   'supply-chain': {

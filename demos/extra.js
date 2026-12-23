@@ -8,7 +8,7 @@
     'ioc-hunter': ['Press Load messy sample, then Analyse, and read how each indicator was classified.', 'Look for indicators written in defanged form and see them refanged.', 'Download the result as CSV or JSON.'],
     'threatweave': ['Press Run collection and watch the four sample feeds come back in parallel.', 'Look at how indicators are grouped by ASN and by ATT&CK technique.', 'See which groups were reported by more than one feed.'],
     'secureview': ['Open the highest-severity alert and read the remediation guidance.', 'Escalate one alert and mark another as a false positive.', 'Close an alert, then reopen it.'],
-    'adam-eve-mizan': ['Pick a scenario and press Evaluate to see the proposer, critic and mediator decide.', 'Edit the rationale text and notice that Mizan never reads it.', 'Tamper with entry 1, then Verify chain.'],
+    'agent-authorization': ['Pick a scenario and press Evaluate to see the proposer, critic and mediator decide.', 'Edit the rationale text and notice that the mediator never reads it.', 'Tamper with entry 1, then Verify chain.'],
     'supply-chain-risk': ['Pick a preset vendor and read the rating.', 'Change one answer and watch the rating move.', 'Press Reset and compare with another preset.']
   };
   function addTips() {

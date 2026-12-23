@@ -37,10 +37,16 @@ function build(spec) {
 }
 
 const SPECS = {
-  'adam-eve-mizan': { id: 'a', alt: 'Architecture: an operator gives a mission to ADAM; EVE critiques each proposal; Mizan decides, with a human approval gate, tools and a tamper-evident memory ledger.', h: 300,
+  'mizan': { id: 'm', alt: 'Method: a small language model is optimised under rising pressure with four methods; each run is checked against a fixed KL limit and every result is published.', h: 290,
     nodes: [
-      { id: 'op', x: 14, y: 127, t: 'Operator', sub: 'mission', k: 'n' }, { id: 'ad', x: 190, y: 127, t: 'ADAM', sub: 'proposes', k: 'a' },
-      { id: 'ev', x: 372, y: 28, t: 'EVE', sub: 'critiques', k: 'c' }, { id: 'mz', x: 372, y: 148, t: 'Mizan', sub: 'decides from policy', k: 'b' },
+      { id: 'lm', x: 10, y: 120, t: 'Pythia-160M', sub: '1,536 parameters', k: 'n' }, { id: 'pr', x: 185, y: 120, t: 'Pressure', sub: 'raised in steps', k: 'a' },
+      { id: 'pe', x: 370, y: 14, t: 'Fixed penalty', sub: 'leaked', k: 'c' }, { id: 'ba', x: 370, y: 120, t: 'Log-barrier', sub: 'held', k: 'b' }, { id: 'st', x: 370, y: 226, t: 'Standard methods', sub: 'matched the barrier', k: 'b' },
+      { id: 'li', x: 590, y: 70, w: 150, t: 'KL limit', sub: 'crossed or not', k: 'd' }, { id: 'pu', x: 590, y: 180, w: 150, t: 'Published', sub: 'every run', k: 'n' } ],
+    edges: [['lm', 'pr', 'r', 'l'], ['pr', 'pe', 'r', 'l'], ['pr', 'ba', 'r', 'l'], ['pr', 'st', 'r', 'l'], ['pe', 'li', 'r', 'l', '', 'c'], ['ba', 'li', 'r', 'l', '', 'b'], ['st', 'li', 'r', 'l', '', 'b'], ['li', 'pu', 'b', 't']] },
+  'agent-authorization': { id: 'a', alt: 'Architecture: an operator gives a mission to the agent; the critic reviews each proposal; the mediator decides, with a human approval gate, tools and a tamper-evident memory ledger.', h: 300,
+    nodes: [
+      { id: 'op', x: 14, y: 127, t: 'Operator', sub: 'mission', k: 'n' }, { id: 'ad', x: 190, y: 127, t: 'Agent', sub: 'proposes', k: 'a' },
+      { id: 'ev', x: 372, y: 28, t: 'Critic', sub: 'critiques', k: 'c' }, { id: 'mz', x: 372, y: 148, t: 'Mediator', sub: 'decides from policy', k: 'b' },
       { id: 'hu', x: 190, y: 236, t: 'Human gate', sub: 'exact-request token', k: 'n' },
       { id: 'tl', x: 600, y: 60, t: 'Tools', sub: 'least privilege', k: 'b' }, { id: 'lg', x: 600, y: 190, t: 'Memory ledger', sub: 'hash chain', k: 'd' } ],
     edges: [['op', 'ad', 'r', 'l', 'mission'], ['ad', 'ev', 'r', 'l', 'proposal'], ['ad', 'mz', 'r', 'l', 'request'], ['ev', 'mz', 'b', 't', 'findings', 'c'], ['hu', 'mz', 'r', 'l', 'token', 'n'], ['mz', 'tl', 'r', 'l', 'allow', 'b'], ['mz', 'lg', 'r', 'l', 'screened write', 'd']] },

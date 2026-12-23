@@ -4,7 +4,7 @@
      ioc-hunter         scanner     violet   lined evidence pad, typed result chips, type breakdown
      threatweave        intel map   blue     contour header, dossier folders, parallel-fetch chart
      secureview         dashboard   coral    KPI tiles, severity rails, severity mix bar
-     adam-eve-mizan     pipeline    teal     agent lanes, verdict stamp
+     agent-authorization     pipeline    teal     agent lanes, verdict stamp
      supply-chain-risk  report      ochre    editorial type, risk gauge                          */
 
 /* ───── accents: a darker tone on light themes, a lighter one on dark themes ───── */
@@ -12,13 +12,13 @@ html[data-demo="soc-lab"][data-theme]            { --g-rgb: 232, 164, 92; }
 html[data-demo="ioc-hunter"][data-theme]         { --g-rgb: 182, 152, 240; }
 html[data-demo="threatweave"][data-theme]        { --g-rgb: 132, 176, 236; }
 html[data-demo="secureview"][data-theme]         { --g-rgb: 240, 134, 128; }
-html[data-demo="adam-eve-mizan"][data-theme]     { --g-rgb: 111, 194, 184; }
+html[data-demo="agent-authorization"][data-theme]     { --g-rgb: 111, 194, 184; }
 html[data-demo="supply-chain-risk"][data-theme]  { --g-rgb: 222, 182, 112; }
 html[data-demo="soc-lab"]:is([data-theme="calm"], [data-theme="holo"])           { --g-rgb: 160, 86, 16; }
 html[data-demo="ioc-hunter"]:is([data-theme="calm"], [data-theme="holo"])        { --g-rgb: 106, 66, 168; }
 html[data-demo="threatweave"]:is([data-theme="calm"], [data-theme="holo"])       { --g-rgb: 36, 88, 160; }
 html[data-demo="secureview"]:is([data-theme="calm"], [data-theme="holo"])        { --g-rgb: 172, 52, 58; }
-html[data-demo="adam-eve-mizan"]:is([data-theme="calm"], [data-theme="holo"])    { --g-rgb: 15, 110, 106; }
+html[data-demo="agent-authorization"]:is([data-theme="calm"], [data-theme="holo"])    { --g-rgb: 15, 110, 106; }
 html[data-demo="supply-chain-risk"]:is([data-theme="calm"], [data-theme="holo"]) { --g-rgb: 134, 96, 26; }
 
 /* ───── the demo header: eyebrow, title, one line, a pattern of its own ───── */
@@ -41,7 +41,7 @@ html[data-demo="supply-chain-risk"]:is([data-theme="calm"], [data-theme="holo"])
 [data-demo="ioc-hunter"] .demo-hero::before { background: radial-gradient(rgba(var(--g-rgb), .18) 1px, transparent 1.5px) 0 0 / 14px 14px; -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000); mask-image: linear-gradient(100deg, transparent 35%, #000); }
 [data-demo="threatweave"] .demo-hero::before { background: repeating-radial-gradient(circle at 92% 30%, transparent 0 18px, rgba(var(--g-rgb), .10) 18px 19px); }
 [data-demo="secureview"] .demo-hero::before { background: linear-gradient(90deg, transparent 55%, rgba(var(--g-rgb), .06) 55% 60%, transparent 60% 64%, rgba(var(--g-rgb), .10) 64% 69%, transparent 69% 73%, rgba(var(--g-rgb), .14) 73% 78%, transparent 78% 82%, rgba(var(--g-rgb), .08) 82% 87%, transparent 87%); -webkit-mask-image: linear-gradient(to top, #000 0 70%, transparent); mask-image: linear-gradient(to top, #000 0 70%, transparent); }
-[data-demo="adam-eve-mizan"] .demo-hero::before { background: repeating-linear-gradient(-45deg, transparent 0 22px, rgba(var(--g-rgb), .06) 22px 23px), linear-gradient(90deg, transparent 50%, rgba(var(--g-rgb), .08)); }
+[data-demo="agent-authorization"] .demo-hero::before { background: repeating-linear-gradient(-45deg, transparent 0 22px, rgba(var(--g-rgb), .06) 22px 23px), linear-gradient(90deg, transparent 50%, rgba(var(--g-rgb), .08)); }
 [data-demo="supply-chain-risk"] .demo-hero::before { background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(var(--g-rgb), .10) 31px 32px); -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000); mask-image: linear-gradient(90deg, transparent 50%, #000); }
 
 /* ───── SOC Detection Lab: a console ───── */
@@ -90,7 +90,7 @@ html[data-demo="supply-chain-risk"]:is([data-theme="calm"], [data-theme="holo"])
 .sig-sevmix .keys { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--tx2); }
 .sig-sevmix .keys i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
-/* ───── ADAM / EVE / Mizan: a pipeline ───── */
+/* ───── Agent authorization: a pipeline ───── */
 .sig-lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
 .sig-lanes .lane { border: 1px solid var(--ln); border-radius: 12px; padding: 10px 12px; background: var(--sf2); transition: border-color .3s, background .3s, transform .3s cubic-bezier(.22, 1, .36, 1); }
 .sig-lanes .lane b { display: block; font-size: 14px; }

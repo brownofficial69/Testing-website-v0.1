@@ -7,9 +7,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 /* ───────── base pairs: left strand is what I built, right strand is what it shows ───────── */
 const PAIRS = [
-  { k: 'Project · 2026', a: 'ADAM / EVE / Mizan', b: 'Least privilege for agents',
-    t: 'Proposals, adversarial critique and policy mediation are kept apart, so no single part of the system can both decide and act. 21/21 Phase-8 tests, 7/7 concept tests and 16 memory-purger tests pass.',
-    acts: [['Try the demo', '../demos/adam-eve-mizan.html'], ['GitHub', 'https://github.com/brownofficial69/adam-eve-mizan']] },
+  { k: 'Project · 2026', a: 'Mizan', b: 'Constrained optimisation',
+    t: 'An AI safety experiment: when training pushes against a safety limit, does a hard constraint hold where a soft penalty leaks? The fixed penalty overshot the limit and the barrier did not; two stronger standard methods matched the barrier.',
+    acts: [['Try the demo', '../demos/agent-authorization.html'], ['GitHub', 'https://github.com/brownofficial69/project_mizan']] },
   { k: 'Project · 2026', a: 'ThreatWeave', b: 'ATT&CK correlation',
     t: 'Four threat feeds are pulled concurrently and indicators are correlated by ASN and MITRE ATT&CK overlap into structured dossiers. 5/5 concurrency tests pass.',
     acts: [['Try the demo', '../demos/threatweave.html'], ['GitHub', 'https://github.com/shaddiegit/threatweave']] },

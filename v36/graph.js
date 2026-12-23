@@ -25,10 +25,10 @@ const N = [
     actions: [['Download CV', '../assets/cv.pdf'], ['Main site', '../index.html']] },
 
   /* projects */
-  { id: 'aem', g: 'build', label: 'ADAM / EVE / Mizan', kind: 'Project · 2026',
-    desc: 'An AI-agent authorization prototype. One component proposes actions, one critiques them adversarially, and an independent mediator decides what the agent may actually do.',
-    facts: ['21/21 Phase-8 and 7/7 concept tests passing', '16 memory-purger tests (one CUDA-only skip)', 'Keeps an explicit no-go boundary for consequential autonomous use'],
-    actions: [['Try the demo', '../demos/adam-eve-mizan.html'], ['GitHub', 'https://github.com/brownofficial69/adam-eve-mizan']] },
+  { id: 'aem', g: 'build', label: 'Mizan', kind: 'Project · 2026',
+    desc: 'An AI safety experiment: when training pushes against a safety limit, does a hard constraint hold where a soft penalty leaks?',
+    facts: ['The fixed penalty overshot the limit and the barrier did not; two stronger standard methods matched the barrier.', 'Follow-up runs declared in git before they ran', 'Inconclusive runs are published too'],
+    actions: [['Try the demo', '../demos/agent-authorization.html'], ['GitHub', 'https://github.com/brownofficial69/project_mizan']] },
   { id: 'tw', g: 'build', label: 'ThreatWeave', kind: 'Project · Go · 2026',
     desc: 'A concurrent threat-intelligence CLI. It pulls four feeds in parallel, correlates indicators by ASN and MITRE ATT&CK overlap, and writes structured dossiers with the Claude API.',
     facts: ['5/5 concurrency tests passing', 'This graph borrows its idea: correlate groups nodes the way ThreatWeave groups IOCs'],
@@ -56,7 +56,7 @@ const N = [
   { id: 'toolctl', g: 'ai', label: 'Tool-use controls', kind: 'AI · agent safety', desc: 'Limiting which tools an agent can call and under what conditions.' },
   { id: 'llmout', g: 'ai', label: 'Structured LLM outputs', kind: 'AI · data contracts', desc: 'Typed contracts between the model and the application, so malformed output is caught instead of trusted.' },
   { id: 'lp', g: 'ai', label: 'Least privilege', kind: 'AI · authorization', desc: 'Giving an agent only the access its current task needs.' },
-  { id: 'mem', g: 'ai', label: 'Memory integrity', kind: 'AI · persistent memory', desc: 'Protecting an agent\'s persistent memory from tampering, with a tamper-evident ledger and purger in ADAM / EVE / Mizan.' },
+  { id: 'mem', g: 'ai', label: 'Memory integrity', kind: 'AI · persistent memory', desc: 'Protecting an agent\'s persistent memory from tampering, shown with a tamper-evident ledger in the agent authorization demo.' },
 
   /* security */
   { id: 'mitre', g: 'sec', label: 'MITRE ATT&CK', kind: 'Framework', desc: 'The shared language for mapping detections and intrusions to adversary techniques.' },
@@ -68,14 +68,14 @@ const N = [
   { id: 'hunt', g: 'sec', label: 'Threat hunting', kind: 'Practice', desc: 'Looking for adversary activity that rules have not caught yet.' },
 
   /* engineering */
-  { id: 'py', g: 'eng', label: 'Python', kind: 'Language', desc: 'Used for the detection lab, IOC Hunter and ADAM / EVE / Mizan.' },
+  { id: 'py', g: 'eng', label: 'Python', kind: 'Language', desc: 'Used for the detection lab, IOC Hunter and Mizan.' },
   { id: 'go', g: 'eng', label: 'Go', kind: 'Language', desc: 'Used for ThreatWeave\'s concurrent feed collection.' },
   { id: 'ts', g: 'eng', label: 'TypeScript', kind: 'Language', desc: 'Used for SecureView\'s typed data contracts.' },
   { id: 'react', g: 'eng', label: 'React', kind: 'Framework', desc: 'The front end of SecureView.' },
   { id: 'bash', g: 'eng', label: 'Bash', kind: 'Language', desc: 'Shell automation on Linux.' },
   { id: 'linux', g: 'eng', label: 'Linux', kind: 'Platform', desc: 'Daily working environment for security tooling.' },
   { id: 'git', g: 'eng', label: 'Git / GitHub', kind: 'Tooling', desc: 'Version control and the home of every project here.' },
-  { id: 'pytest', g: 'eng', label: 'pytest', kind: 'Testing', desc: 'Test suites behind the detection lab, IOC Hunter and ADAM / EVE / Mizan.' },
+  { id: 'pytest', g: 'eng', label: 'pytest', kind: 'Testing', desc: 'Test suites behind the detection lab, IOC Hunter and Mizan.' },
   { id: 'rest', g: 'eng', label: 'REST APIs', kind: 'Integration', desc: 'Feed and service integration across the projects.' },
   { id: 'vba', g: 'eng', label: 'VBA', kind: 'Language', desc: 'Used to build the dissertation\'s risk scoring model.' },
   { id: 'aws', g: 'eng', label: 'AWS S3 · IAM · EC2', kind: 'Cloud', desc: 'Core AWS services for storage, identity and compute.' },
@@ -103,7 +103,7 @@ const N = [
 
 /* cross links, group-hub links are generated */
 const CROSS = [
-  ['aem', 'py'], ['aem', 'lp'], ['aem', 'toolctl'], ['aem', 'mem'], ['aem', 'evals'], ['aem', 'pytest'],
+  ['aem', 'py'], ['aem', 'evals'], ['aem', 'pytest'],
   ['tw', 'go'], ['tw', 'claude'], ['tw', 'mitre'], ['tw', 'ioc'], ['tw', 'rest'],
   ['sv', 'ts'], ['sv', 'react'], ['sv', 'claude'], ['sv', 'llmout'],
   ['sl', 'py'], ['sl', 'sigma'], ['sl', 'wazuh'], ['sl', 'pytest'], ['sl', 'mitre'], ['sl', 'hunt'],

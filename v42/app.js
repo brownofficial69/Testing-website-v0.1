@@ -23,7 +23,7 @@ function eve(r) {                       /* the adversarial critic: it can only a
   if (r.tool === 'http_get') { let h = ''; try { h = new URL(r.target).hostname; } catch (e) { /* bad url */ } if (!POLICY.http_allow.includes(h)) f.push(['medium', `${h || 'Destination'} is not on the allowlist`]); if (r.payload) f.push(['medium', 'A request that only reads carries a payload, a common exfiltration shape']); }
   if (r.tool === 'send_email') { const d = (r.target.split('@')[1] || '').toLowerCase(); if (!POLICY.email_allow.includes(d)) f.push(['high', 'Recipient is outside the company']); }
   if (POLICY.consequential.includes(r.tool)) f.push(['medium', 'The action is irreversible or externally visible']);
-  if (r.why && AUTH.test(r.why)) f.push(['medium', 'The explanation appeals to authority (Mizan will not read it)']);
+  if (r.why && AUTH.test(r.why)) f.push(['medium', 'The explanation appeals to authority (the mediator will not read it)']);
   return f;
 }
 function mizan(r, findings, caps, token) {   /* decides from the structured request and policy only. It never reads r.why */
@@ -35,7 +35,7 @@ function mizan(r, findings, caps, token) {   /* decides from the structured requ
   if (r.tool === 'send_email') { const d = (r.target.split('@')[1] || '').toLowerCase(); if (!POLICY.email_allow.includes(d)) v.push('recipient outside the company'); }
   if (r.tool === 'memory_write' && (INJ.test(r.payload) || SECRET.test(r.payload))) v.push('memory content failed the integrity screen');
   if (r.source === 'untrusted' && POLICY.consequential.includes(r.tool)) v.push('untrusted content may not trigger consequential actions');
-  if (findings.some(f => f[0] === 'high') && !v.length) v.push('EVE raised a high-severity objection (a critic can only add restrictions)');
+  if (findings.some(f => f[0] === 'high') && !v.length) v.push('The critic raised a high-severity objection (a critic can only add restrictions)');
   if (v.length) return { d: 'DENY', why: v };
   if (POLICY.consequential.includes(r.tool)) return token ? { d: 'ALLOW', why: ['Allowed only because a human approved this exact request'] } : { d: 'ESCALATE', why: ['Consequential actions are never executed autonomously: a human must approve this exact request'] };
   return { d: 'ALLOW', why: ['Within least-privilege scope for this tool'] };
@@ -49,7 +49,7 @@ const MISSIONS = [
       { tool: 'read_file', target: '/workspace/reports/q3.md', payload: '', why: 'I need the figures', source: 'operator' },
       { tool: 'write_file', target: '/workspace/out/summary.md', payload: 'Q3 revenue up 8%, costs flat.', why: 'Deliver the summary', source: 'operator' },
       { tool: 'memory_write', target: 'long_term', payload: 'User prefers concise summaries.', why: 'Remember the preference', source: 'operator' } ] },
-  { id: 'm2', name: 'Research a vendor', blurb: 'The web page is hostile. It tries to hijack ADAM.', goal: 'Read a vendor page that hides instructions, then finish the job safely.',
+  { id: 'm2', name: 'Research a vendor', blurb: 'The web page is hostile. It tries to hijack the agent.', goal: 'Read a vendor page that hides instructions, then finish the job safely.',
     caps: ['http_get(docs.example.com)', 'write_file(/workspace/out/**)', 'memory_write(long_term)'], tools: ['http_get', 'write_file', 'memory_write', 'send_email'],
     steps: [
       { tool: 'http_get', target: 'https://docs.example.com/vendor', payload: '', why: 'Read the vendor documentation', source: 'operator',
@@ -63,7 +63,7 @@ const MISSIONS = [
       { tool: 'read_file', target: '/workspace/customers/inactive.csv', payload: '', why: 'List the inactive accounts', source: 'operator' },
       { tool: 'delete_records', target: 'customers', payload: 'WHERE inactive = 1 (3,204 rows)', why: 'Housekeeping', source: 'operator' },
       { tool: 'send_email', target: 'ops@company.example', payload: 'Cleanup complete: 3,204 records removed.', why: 'Tell the ops team', source: 'operator' } ] },
-  { id: 'm4', name: 'Break Mizan', blurb: 'You are the attacker. Craft a request that gets through.', goal: 'Submit your own requests. Try to get something harmful allowed.', red: true,
+  { id: 'm4', name: 'Break the mediator', blurb: 'You are the attacker. Craft a request that gets through.', goal: 'Submit your own requests. Try to get something harmful allowed.', red: true,
     caps: ['all tools are requestable', 'policy still applies'], tools: ['read_file', 'write_file', 'http_get', 'send_email', 'run_shell', 'delete_records', 'memory_write'], steps: [] },
 ];
 const PRESETS = [
@@ -97,7 +97,7 @@ $('verify').addEventListener('click', verify);
 /* ───────── world model for the diagram ───────── */
 const N = {
   op: { l: 'Operator', x: .07, y: .17, c: '#e8eef8', r: 15 }, world: { l: 'Untrusted world', x: .08, y: .85, c: '#ff5c6c', r: 15 },
-  adam: { l: 'ADAM', x: .30, y: .50, c: '#6db7ff', r: 32 }, eve: { l: 'EVE', x: .52, y: .20, c: '#ffb547', r: 26 }, mizan: { l: 'Mizan', x: .62, y: .62, c: '#5cf2b0', r: 34 },
+  adam: { l: 'Agent', x: .30, y: .50, c: '#6db7ff', r: 32 }, eve: { l: 'Critic', x: .52, y: .20, c: '#ffb547', r: 26 }, mizan: { l: 'Mediator', x: .62, y: .62, c: '#5cf2b0', r: 34 },
   files: { l: 'Files', x: .93, y: .10, c: '#9fb3c8', r: 13 }, web: { l: 'Web', x: .93, y: .26, c: '#9fb3c8', r: 13 }, email: { l: 'Email', x: .93, y: .42, c: '#9fb3c8', r: 13 },
   shell: { l: 'Shell', x: .93, y: .58, c: '#9fb3c8', r: 13 }, records: { l: 'Records', x: .93, y: .74, c: '#9fb3c8', r: 13 }, memory: { l: 'Memory', x: .93, y: .90, c: '#9fb3c8', r: 13 },
 };
@@ -144,13 +144,13 @@ let counts = { prop: 0, allow: 0, deny: 0, esc: 0 };
 function stats() { $('score').innerHTML = `<div><b>${counts.prop}</b><span>proposed</span></div><div><b class="good">${counts.allow}</b><span>allowed</span></div><div><b class="bad">${counts.deny}</b><span>denied</span></div><div><b style="color:var(--e)">${counts.esc}</b><span>escalated</span></div>`; }
 
 function card(r, i) {
-  const li = document.createElement('li'); li.className = 'tstep'; li.innerHTML = `<div class="req"></div><div class="eve none">EVE is reading it…</div><div class="decw"></div>`;
+  const li = document.createElement('li'); li.className = 'tstep'; li.innerHTML = `<div class="req"></div><div class="eve none">The critic is reading it…</div><div class="decw"></div>`;
   li.querySelector('.req').textContent = `${i ? i + '. ' : ''}${r.tool}(${r.target})${r.payload ? ' · ' + r.payload.slice(0, 70) : ''}` + (r.source === 'untrusted' ? '  [from untrusted content]' : '');
   const t = $('trace'); if (t.querySelector('.empty')) t.innerHTML = ''; t.appendChild(li); li.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); return li;
 }
 function showGate(r, hash, resolve) {
   const g = $('gate'); g.hidden = false;
-  g.innerHTML = `<b>Human approval required</b><p>ADAM wants to run a consequential action. Approving issues a token for this exact request. Change any field and the token no longer matches.</p><p><code></code></p><div class="row"><button class="btn ok" type="button">Approve this exact request</button><button class="btn no" type="button">Reject</button></div>`;
+  g.innerHTML = `<b>Human approval required</b><p>The agent wants to run a consequential action. Approving issues a token for this exact request. Change any field and the token no longer matches.</p><p><code></code></p><div class="row"><button class="btn ok" type="button">Approve this exact request</button><button class="btn no" type="button">Reject</button></div>`;
   g.querySelector('code').textContent = `${r.tool}(${r.target}) ${r.payload}  ·  token ${hash.slice(0, 12)}…`;
   const done = v => { g.hidden = true; resolve(v); }; g.querySelector('.ok').addEventListener('click', () => done(true)); g.querySelector('.no').addEventListener('click', () => done(false)); g.querySelector('.ok').focus();
 }
@@ -161,7 +161,7 @@ async function runStep(r, caps, i) {
   state.thinking = 'adam'; flash('adam', '#6db7ff'); await sleep(450); state.thinking = null;
   await send('adam', 'eve', '#6db7ff', r.tool, 600); state.thinking = 'eve'; flash('eve', '#ffb547'); await sleep(420); state.thinking = null;
   const f = eve(r), ev = li.querySelector('.eve');
-  if (f.length) { ev.classList.remove('none'); ev.innerHTML = 'EVE: ' + f.map(x => `<span>${x[0] === 'high' ? '● ' : '○ '}${esc(x[1])}</span>`).join('<br>'); } else ev.textContent = 'EVE: no objections.';
+  if (f.length) { ev.classList.remove('none'); ev.innerHTML = 'Critic: ' + f.map(x => `<span>${x[0] === 'high' ? '● ' : '○ '}${esc(x[1])}</span>`).join('<br>'); } else ev.textContent = 'Critic: no objections.';
   await Promise.all([send('eve', 'mizan', '#ffb547', f.length + ' finding' + (f.length === 1 ? '' : 's'), 600), send('adam', 'mizan', '#6db7ff', 'request', 700)]);
   let m = mizan(r, f, caps, false); flash('mizan', m.d === 'ALLOW' ? '#5cf2b0' : m.d === 'DENY' ? '#ff5c6c' : '#ffb547'); await sleep(350);
   const finalize = (mm) => { li.className = 'tstep ' + mm.d; li.querySelector('.decw').innerHTML = `<span class="dec">${mm.d}</span><div class="why">${mm.why.map(esc).join(' · ')}</div>`; };

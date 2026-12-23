@@ -48,7 +48,7 @@
     ['secureview', 'SecureView', '172,52,58', '240,134,128'],
     ['soc-lab', 'SOC Detection Lab', '160,86,16', '232,164,92'],
     ['ioc-hunter', 'IOC Hunter', '106,66,168', '182,152,240'],
-    ['adam-eve-mizan', 'ADAM / EVE / Mizan', '15,110,106', '111,194,184'],
+    ['agent-authorization', 'Agent authorization', '15,110,106', '111,194,184'],
     ['supply-chain-risk', 'Supply Chain Risk', '134,96,26', '222,182,112']
   ];
   var here = -1; DEMOS.forEach(function (d, i) { if (d[0] === file) here = i; });
