@@ -26,8 +26,8 @@ const LM = [
     k: 'Supply Chain Risk Framework · VBA · 2025-26', d: 'A 15-criterion weighted vendor-risk model informed by NIST SP 800-161, tested against historical incidents and refined through UAT with non-technical users.',
     f: ['Dissertation modules: 87% and 76%'], a: [['Try the demo', '../demos/supply-chain-risk.html']] },
   { id: 'aem', name: 'Mizan Court', col: '#ff3ea5', shape: 'twin', ang: 5.25,
-    k: 'ADAM / EVE / Mizan · Python · 2026', d: 'An AI-agent authorization prototype. One part proposes, one critiques, and an independent mediator decides what the agent may actually do.',
-    f: ['21/21 Phase-8 and 7/7 concept tests passing', 'Keeps a no-go boundary for consequential autonomous use'], a: [['Try the demo', '../demos/adam-eve-mizan.html'], ['GitHub', 'https://github.com/brownofficial69/adam-eve-mizan']] },
+    k: 'Mizan · Python · 2026', d: 'An AI safety experiment: when training pushes against a safety limit, does a hard constraint hold where a soft penalty leaks?',
+    f: ['The fixed penalty overshot the limit and the barrier did not; two stronger standard methods matched the barrier.', 'Inconclusive runs are published too'], a: [['Try the demo', '../demos/agent-authorization.html'], ['GitHub', 'https://github.com/brownofficial69/project_mizan']] },
 ];
 
 /* ───────── renderer ───────── */

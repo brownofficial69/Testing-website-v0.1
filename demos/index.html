@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../theme.css?v=20261025"/><link rel="stylesheet" href="../fxpage.css?v=20261028"/>
 <link rel="stylesheet" href="extra.css?v=20261025"/>
 <link rel="stylesheet" href="../ui.css?v=20261111"/>
-<script src="../ui.js?v=20261110" defer></script>
+<script src="../ui.js?v=20261223" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
 </head>
 <body>
@@ -25,7 +25,7 @@
 <div class="card proj"><h3>SecureView</h3><p class="muted">SOC triage dashboard. Prioritised alert queue with remediation guidance and status handling.</p><a class="go" href="secureview.html">Open demo →</a><div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">17/17 unit tests</span></div></div>
 <div class="card proj"><h3>SOC Detection Lab</h3><p class="muted">Run Sigma-style rules, including multi-stage time-window correlation, over a sample event log and tune the thresholds.</p><a class="go" href="soc-lab.html">Open demo →</a><div class="tags"><span class="tag">Python</span><span class="tag">Sigma</span><span class="tag">MITRE ATT&amp;CK</span></div></div>
 <div class="card proj"><h3>IOC Hunter</h3><p class="muted">Paste messy indicators. Refang, classify, validate, flag injection attempts and export safe CSV or JSON.</p><a class="go" href="ioc-hunter.html">Open demo →</a><div class="tags"><span class="tag">Python</span><span class="tag">19/19 security tests</span></div></div>
-<div class="card proj"><h3>ADAM / EVE / Mizan</h3><p class="muted">AI-agent authorization prototype. A proposer, an adversarial critic and an independent policy mediator decide what an agent may do. Includes a tamper-evident memory ledger.</p><a class="go" href="adam-eve-mizan.html">Open demo →</a><div class="tags"><span class="tag">AI agents</span><span class="tag">21/21 + 7/7 tests</span></div></div>
+<div class="card proj"><h3>Agent authorization</h3><p class="muted">A browser simulation. A proposer, an adversarial critic and an independent policy mediator decide what an agent may do. Includes a tamper-evident memory ledger.</p><a class="go" href="agent-authorization.html">Open demo →</a><div class="tags"><span class="tag">AI agents</span><span class="tag">Simulation</span></div></div>
 <div class="card proj"><h3>Supply Chain Risk Framework</h3><p class="muted">Weighted 15-criterion vendor-risk scoring inspired by NIST SP 800-161. Adjust a vendor profile and see the rating move.</p><a class="go" href="supply-chain-risk.html">Open demo →</a><div class="tags"><span class="tag">VBA</span><span class="tag">NIST SP 800-161</span></div></div>
 </div>
 </main>
@@ -43,7 +43,7 @@ document.querySelectorAll('.card.proj a.go').forEach(function (a) {
    light themes and a bright one on the dark themes, so the label always passes 4.5:1 */
 (function () {
   var S = { 'soc-lab': ['160,86,16', '232,164,92', 'console'], 'ioc-hunter': ['106,66,168', '182,152,240', 'scanner'], 'threatweave': ['36,88,160', '132,176,236', 'intelligence map'],
-    'secureview': ['172,52,58', '240,134,128', 'dashboard'], 'adam-eve-mizan': ['15,110,106', '111,194,184', 'pipeline'], 'supply-chain-risk': ['134,96,26', '222,182,112', 'report'] };
+    'secureview': ['172,52,58', '240,134,128', 'dashboard'], 'agent-authorization': ['15,110,106', '111,194,184', 'pipeline'], 'supply-chain-risk': ['134,96,26', '222,182,112', 'report'] };
   var st = document.createElement('style');
   st.textContent = '.card.proj{--pa:rgb(var(--pd))}html:is([data-theme="calm"],[data-theme="holo"]) .card.proj{--pa:rgb(var(--pl))}' +
     'html body .card.proj{border-top:3px solid var(--pa)!important}.proj-style{font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:var(--pa)}';

@@ -7,7 +7,7 @@
   var GITHUB = 'https://github.com/shaddiegit';
   var LINKEDIN = 'https://www.linkedin.com/in/shadman-hossain1206';
   var GAMES = [
-    ['arena', 'ADAM / EVE / Mizan agent-authorization arena', 'v42/index.html'],
+    ['arena', 'Agent authorization arena', 'v42/index.html'],
     ['injection', 'Prompt Injection Range', 'v43/index.html'],
     ['login', 'Break the Login', 'v45/index.html'],
     ['incident', 'Incident Desk', 'v44/index.html'],

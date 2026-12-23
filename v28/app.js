@@ -34,12 +34,12 @@ const S = [
   { lane: 'prj', x: 980,  ix: 'ioc', name: ['IOC Hunter'], sub: '2026', lp: 'b', t: null },
   { lane: 'prj', x: 1080, ix: 'tw',  name: ['ThreatWeave'], sub: '2026', lp: 'b', t: null },
   { lane: 'prj', x: 1180, ix: 'sv',  name: ['SecureView'], sub: '2026', lp: 'a', t: 'A SOC triage dashboard that prioritises alerts and gives remediation guidance, built on typed LLM data contracts. 17/17 unit tests pass.', acts: [['Try the demo', '../demos/secureview.html'], ['GitHub', 'https://github.com/shaddiegit/secureview']] },
-  { lane: 'prj', x: 1280, ix: 'aem', name: ['ADAM / EVE / Mizan'], sub: '2026', lp: 'a', t: 'An AI-agent authorization prototype: proposals, adversarial critique and independent policy mediation kept apart. 21/21 Phase-8 and 7/7 concept tests pass.', acts: [['Try the demo', '../demos/adam-eve-mizan.html'], ['GitHub', 'https://github.com/brownofficial69/adam-eve-mizan']] },
+  { lane: 'prj', x: 1280, ix: 'aem', name: ['Mizan'], sub: '2026', lp: 'a', t: 'An AI safety experiment: when training pushes against a safety limit, does a hard constraint hold where a soft penalty leaks? The fixed penalty overshot the limit and the barrier did not; two stronger standard methods matched the barrier.', acts: [['Try the demo', '../demos/agent-authorization.html'], ['GitHub', 'https://github.com/brownofficial69/project_mizan']] },
   /* ai */
   { lane: 'ai', x: 830,  name: ['Claude Academy'], sub: '2026 · eight badges', lp: 'b', t: 'Eight completion badges: Claude 101, MCP, Claude Code in Action, Claude Code 101, AI capabilities and limitations, Claude Cowork, AI Fluency and Building Effective Human-Agent Teams (beta).' },
   { lane: 'ai', x: 1080, ix: 'tw',  name: ['ThreatWeave'], sub: 'Claude API', lp: 'b', t: null },
   { lane: 'ai', x: 1180, ix: 'sv',  name: ['SecureView'], sub: 'typed LLM output', lp: 'b', t: null },
-  { lane: 'ai', x: 1280, ix: 'aem', name: ['ADAM / EVE / Mizan'], sub: 'agent safety', lp: 'b', t: null },
+  { lane: 'ai', x: 1280, ix: 'aem', name: ['Mizan'], sub: 'AI safety', lp: 'b', t: null },
   /* work */
   { lane: 'wrk', x: 110,  name: ['Hospitality &', 'operations'], sub: '2020', lp: 'a', t: 'Customer-facing service, stock handling and operational teamwork at multiple venues, then Jaguar Land Rover, alongside study.' },
   { lane: 'wrk', x: 690,  name: ['Hospitality ends'], sub: '2025', lp: 'a', t: 'Five years of part-time operational work finished as the degree came to an end.' },

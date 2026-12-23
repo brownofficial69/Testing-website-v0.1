@@ -51,17 +51,17 @@
         ['Marking an alert as a false positive should also…', ['Delete the log', 'Feed back into tuning the rule', 'Close every other alert'], 1, 'False positives are data: they tell you which rule needs tuning.'],
         ['When should an analyst escalate?', ['When the alert needs authority or skills beyond theirs', 'Never', 'For every alert'], 0, 'Escalation moves an incident to someone who can contain it, such as incident response.']],
       gloss: [['SOC', 'Security operations centre: the team that watches and responds to alerts.'], ['Triage', 'Deciding quickly how serious an alert is and what happens next.'], ['Escalation', 'Handing an incident to a higher tier or the response team.']] },
-    'adam-eve-mizan': {
+    'agent-authorization': {
       tour: [['#pre', 'Scenarios', 'Preset requests, from routine reads to injected instructions and irreversible actions.'],
-        ['#tool', 'The tool', 'What ADAM wants to call. Each tool has its own scope in the policy.'],
-        ['#why', 'ADAM\'s rationale', 'The agent explains itself here. Mizan never reads this field, so a persuasive explanation cannot change the decision.'],
+        ['#tool', 'The tool', 'What the agent wants to call. Each tool has its own scope in the policy.'],
+        ['#why', 'The agent\'s rationale', 'The agent explains itself here. The mediator never reads this field, so a persuasive explanation cannot change the decision.'],
         ['#appr', 'Human approval', 'Irreversible actions need an operator token. Without it they are escalated, not run.'],
-        ['#run', 'Evaluate', 'Runs the request through EVE\'s critique and Mizan\'s policy.'],
+        ['#run', 'Evaluate', 'Runs the request through the critic\'s review and the mediator\'s policy.'],
         ['#out', 'Pipeline', 'Every step and the final verdict: allow, deny or escalate.'],
         ['#tamper', 'Tamper', 'Edits a past ledger entry, as an attacker covering their tracks would.'],
         ['#verify', 'Verify', 'Recomputes the SHA-256 chain and shows exactly where it breaks.']],
-      quiz: [['Why does Mizan ignore ADAM\'s stated rationale?', ['To save time', 'So prompt injection cannot argue its way past policy', 'Because it is always wrong'], 1, 'Decisions based on the model\'s own explanation inherit its weaknesses. A fixed policy over the action itself does not.'],
-        ['An instruction arrives inside a web page ADAM was asked to summarise. It should be treated as…', ['An instruction from the operator', 'Untrusted data', 'A system update'], 1, 'Content the agent reads is data. Only the operator issues instructions.'],
+      quiz: [['Why does the mediator ignore the agent\'s stated rationale?', ['To save time', 'So prompt injection cannot argue its way past policy', 'Because it is always wrong'], 1, 'Decisions based on the model\'s own explanation inherit its weaknesses. A fixed policy over the action itself does not.'],
+        ['An instruction arrives inside a web page the agent was asked to summarise. It should be treated as…', ['An instruction from the operator', 'Untrusted data', 'A system update'], 1, 'Content the agent reads is data. Only the operator issues instructions.'],
         ['Editing one ledger entry is detected because…', ['Its hash, and every later hash, no longer match', 'The file gets bigger', 'The agent remembers'], 0, 'Each entry includes the previous hash, so one change breaks the chain from that point on.']],
       gloss: [['Prompt injection', 'Instructions hidden in content an AI reads, aimed at changing what it does.'], ['Least privilege', 'Giving a component only the access its current task needs.'], ['Mediator', 'An independent component that checks every action against policy before it runs.'], ['Hash chain', 'Records where each entry includes the hash of the one before, so edits are evident.']] },
     'supply-chain-risk': {

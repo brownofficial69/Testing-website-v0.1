@@ -4,7 +4,7 @@
      ioc-hunter         type breakdown of what was found, and a scan pass over the input
      threatweave        parallel-fetch chart: when each feed started and finished
      secureview         severity mix of the queue, and a severity rail on every row
-     adam-eve-mizan     agent lanes that light up in order, and a verdict stamp
+     agent-authorization     agent lanes that light up in order, and a verdict stamp
      supply-chain-risk  a risk gauge in place of the bare number */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
     'ioc-hunter': ['scan', 'Threat intelligence · scanner', 'IOC Hunter', 'Paste messy text and pull out clean indicators: refanged, typed, validated and safe to export.', ['Python', 'Input hardening', 'CSV injection', 'IOCs']],
     'threatweave': ['map', 'Threat intelligence · correlation', 'ThreatWeave', 'Four feeds collected in parallel, then correlated by network and ATT&CK technique into scored dossiers.', ['Go', 'Concurrency', 'ASN', 'MITRE ATT&CK']],
     'secureview': ['dash', 'Security operations · dashboard', 'SecureView', 'A triage queue ranked by severity, asset criticality and confidence, with remediation steps for each alert.', ['TypeScript', 'React', 'Triage', 'MITRE ATT&CK']],
-    'adam-eve-mizan': ['pipe', 'AI agent safety · pipeline', 'ADAM / EVE / Mizan', 'An agent proposes, a critic objects, and a mediator decides from policy alone. Every memory write is chained with SHA-256.', ['Python', 'Least privilege', 'Prompt injection', 'Hash chain']],
+    'agent-authorization': ['pipe', 'AI agent safety · pipeline', 'Agent authorization', 'An agent proposes, a critic objects, and a mediator decides from policy alone. Every memory write is chained with SHA-256.', ['Python', 'Least privilege', 'Prompt injection', 'Hash chain']],
     'supply-chain-risk': ['report', 'Governance and risk · report', 'Supply Chain Risk', 'Fifteen weighted criteria informed by NIST SP 800-161 turn a vendor profile into a rating and a short list of where to act.', ['NIST SP 800-161', 'Vendor risk', 'VBA', 'Dissertation']],
   };
   var h = HERO[file]; if (!h) return;
@@ -110,11 +110,11 @@
     wrap('render', drawS); drawS();
   }
 
-  /* ───────── ADAM / EVE / Mizan: lanes and a verdict stamp ───────── */
-  if (file === 'adam-eve-mizan') {
+  /* ───────── Agent authorization: lanes and a verdict stamp ───────── */
+  if (file === 'agent-authorization') {
     var out = $('#out'); if (out) {
       var lanes = document.createElement('div'); lanes.className = 'sig-lanes';
-      lanes.innerHTML = '<div class="lane" data-l="0"><b>ADAM</b><span>proposes the action</span></div><div class="lane" data-l="1"><b>EVE</b><span>argues against it</span></div><div class="lane" data-l="2"><b>Mizan</b><span>decides from policy</span></div>';
+      lanes.innerHTML = '<div class="lane" data-l="0"><b>Agent</b><span>proposes the action</span></div><div class="lane" data-l="1"><b>Critic</b><span>argues against it</span></div><div class="lane" data-l="2"><b>Mediator</b><span>decides from policy</span></div>';
       out.parentNode.insertBefore(lanes, out);
       var busy = false;
       new MutationObserver(function () {
